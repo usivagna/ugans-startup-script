@@ -8,8 +8,11 @@ REM execution policy to bypass script signing requirements.
 REM
 REM IMPORTANT: Right-click this file and select "Run as administrator"
 REM
-REM Optional: To create a system restore point before running, edit line 37
-REM and uncomment the -CreateRestorePoint parameter.
+REM Optional parameters:
+REM   -CreateRestorePoint
+REM   -WhatIf
+REM   -SkipWindowsSettings
+REM   -SkipSoftware
 REM ============================================================================
 
 echo.
@@ -38,11 +41,19 @@ REM To enable system restore point creation, uncomment one of these lines:
 REM powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0setup-windows.ps1" -CreateRestorePoint
 REM
 REM Default (no restore point):
-powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0setup-windows.ps1"
+powershell.exe -ExecutionPolicy Bypass -NoProfile -File "%~dp0setup-windows.ps1" %*
+
+set "scriptExit=%errorLevel%"
 
 echo.
 echo ============================================
 echo Launcher finished
 echo ============================================
 echo.
+if not "%scriptExit%"=="0" (
+    echo ERROR: Setup exited with code %scriptExit%
+    pause
+    exit /b %scriptExit%
+)
+
 pause

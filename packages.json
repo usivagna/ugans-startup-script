@@ -1,0 +1,89 @@
+[
+  {
+    "Name": "Microsoft 365",
+    "Id": "Microsoft.Office",
+    "Scope": "machine"
+  },
+  {
+    "Name": "Visual Studio Code",
+    "Id": "Microsoft.VisualStudioCode",
+    "Scope": "user"
+  },
+  {
+    "Name": "Git",
+    "Id": "Git.Git",
+    "Scope": "user"
+  },
+  {
+    "Name": "GitHub CLI",
+    "Id": "GitHub.cli",
+    "Scope": "user"
+  },
+  {
+    "Name": "Node.js LTS",
+    "Id": "OpenJS.NodeJS.LTS",
+    "Scope": "user"
+  },
+  {
+    "Name": "Python 3",
+    "Id": "Python.Python.3.13",
+    "Scope": "user"
+  },
+  {
+    "Name": "PowerToys",
+    "Id": "Microsoft.PowerToys",
+    "Scope": "user"
+  },
+  {
+    "Name": "Spotify",
+    "Id": "Spotify.Spotify",
+    "Scope": "user",
+    "ElevationProhibited": true
+  },
+  {
+    "Name": "GitHub Copilot CLI",
+    "Id": "GitHub.Copilot",
+    "Scope": "user"
+  },
+  {
+    "Name": "GitHub Copilot app",
+    "Id": "GitHub.CopilotApp",
+    "Scope": "user"
+  },
+  {
+    "Name": "Windows App",
+    "Id": "Microsoft.WindowsApp",
+    "Scope": "user"
+  },
+  {
+    "Name": "ChatGPT Desktop",
+    "Id": "OpenAI.ChatGPT",
+    "Scope": "user"
+  },
+  {
+    "Name": "Codex CLI",
+    "Id": "OpenAI.Codex",
+    "Scope": "user"
+  },
+  {
+    "Name": "Microsoft Foundry Local",
+    "Id": "Microsoft.FoundryLocal",
+    "Scope": "user"
+  },
+  {
+    "Name": "PowerShell 7",
+    "Id": "Microsoft.PowerShell",
+    "Scope": "machine"
+  },
+  {
+    "Name": "Azure CLI",
+    "Id": "Microsoft.AzureCLI",
+    "Scope": "machine"
+  },
+  {
+    "Name": "Surface Laptop Black, Dark Mode",
+    "Id": "9PL86NNT5VCJ",
+    "Scope": "user",
+    "Source": "msstore"
+  }
+]
