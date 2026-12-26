@@ -22,16 +22,16 @@ Automated Windows 11 developer PC setup script that configures system settings a
 | Node.js LTS (includes npm and npx) | `OpenJS.NodeJS.LTS` |
 | Python 3 (latest stable) | `Python.Python.3.13` |
 | PowerToys | `Microsoft.PowerToys` |
-| Logi Options+ | `Logitech.OptionsPlus` |
 | Spotify | `Spotify.Spotify` |
 | GitHub Copilot CLI | `GitHub.Copilot` |
 | GitHub Copilot app | `GitHub.CopilotApp` |
 | Windows App | `Microsoft.WindowsApp` |
-| Claude Code | `Anthropic.ClaudeCode` |
+| ChatGPT Desktop | `OpenAI.ChatGPT` |
+| Codex CLI | `OpenAI.Codex` |
 | Microsoft Foundry Local | `Microsoft.FoundryLocal` |
-| Handy | `cjpais.Handy` |
 | PowerShell 7 | `Microsoft.PowerShell` |
 | Azure CLI | `Microsoft.AzureCLI` |
+| Surface Laptop Black, Dark Mode theme | Microsoft Store `9PL86NNT5VCJ` |
 
 ### Additional CLI Extension
 
@@ -54,13 +54,26 @@ To also create a system restore point before making changes, edit `run-setup.bat
 .\setup-windows.ps1 -CreateRestorePoint
 ```
 
+Preview changes without modifying the PC:
+
+```powershell
+.\setup-windows.ps1 -WhatIf
+```
+
+Package names and Winget IDs are maintained in `packages.json`. Use `-Upgrade` to
+upgrade packages after checking them, or use `-SkipWindowsSettings` /
+`-SkipSoftware` to run only one phase.
+
 ## Output
 
 Logs and registry backups are saved to the `output/` folder created next to the script:
 - `setup-log-<timestamp>.txt` — full transcript of the run
-- `registry-backup-<timestamp>.reg` — registry backup (only when `-CreateRestorePoint` is used)
+- `registry-backup-hkcu-<timestamp>.reg` — exported HKCU settings
+- `registry-backup-hklm-<timestamp>.reg` — exported machine policy settings
+- `setup-results-<timestamp>.json` — structured per-package and configuration results
 
 ## Notes
 
-- Spotify and Logi Options+ require a non-elevated install; the script handles this automatically via a scheduled task.
+- Spotify requires a non-elevated install; the script handles this through a temporary scheduled task.
+- The Surface Laptop Black, Dark Mode theme is installed from the Microsoft Store and the script attempts to apply it after installation.
 - Restart your computer after the script finishes to ensure all changes take effect.
